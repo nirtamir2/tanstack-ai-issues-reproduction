@@ -9,6 +9,8 @@ pnpm install
 pnpm dev
 ```
 
+Local development starts Mock Service Worker automatically in the browser. To bypass mocks and hit real endpoints, set `VITE_ENABLE_MSW=false` in your local env.
+
 # Building For Production
 
 To build this application for production:

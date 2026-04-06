@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import {
   FileAudio,
   FileText,
@@ -10,93 +10,93 @@ import {
   Square,
   Video,
   X,
-} from 'lucide-react'
-import ReactMarkdown from 'react-markdown'
-import rehypeRaw from 'rehype-raw'
-import rehypeSanitize from 'rehype-sanitize'
-import rehypeHighlight from 'rehype-highlight'
-import remarkGfm from 'remark-gfm'
-import { fetchServerSentEvents, useChat } from '@tanstack/ai-react'
-import { clientTools } from '@tanstack/ai-client'
-import { ThinkingPart } from '@tanstack/ai-react-ui'
-import type { UIMessage } from '@tanstack/ai-react'
-import type { ContentPart } from '@tanstack/ai'
-import type { ModelOption } from '@/lib/model-selection'
-import GuitarRecommendation from '@/components/example-GuitarRecommendation'
+} from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import rehypeRaw from "rehype-raw";
+import rehypeSanitize from "rehype-sanitize";
+import rehypeHighlight from "rehype-highlight";
+import remarkGfm from "remark-gfm";
+import { fetchServerSentEvents, useChat } from "@tanstack/ai-react";
+import { clientTools } from "@tanstack/ai-client";
+import { ThinkingPart } from "@tanstack/ai-react-ui";
+import type { UIMessage } from "@tanstack/ai-react";
+import type { ContentPart } from "@tanstack/ai";
+import type { ModelOption } from "@/lib/model-selection";
+import GuitarRecommendation from "@/components/example-GuitarRecommendation";
 import {
   addToCartToolDef,
   addToWishListToolDef,
   getPersonalGuitarPreferenceToolDef,
   recommendGuitarToolDef,
-} from '@/lib/guitar-tools'
-import { DEFAULT_MODEL_OPTION, MODEL_OPTIONS } from '@/lib/model-selection'
+} from "@/lib/guitar-tools";
+import { DEFAULT_MODEL_OPTION, MODEL_OPTIONS } from "@/lib/model-selection";
 
 /**
  * Generate a random message ID
  */
 function generateMessageId(): string {
-  return `msg-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`
+  return `msg-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
 }
 
 const getPersonalGuitarPreferenceToolClient =
-  getPersonalGuitarPreferenceToolDef.client(() => ({ preference: 'acoustic' }))
+  getPersonalGuitarPreferenceToolDef.client(() => ({ success: true }));
 
 const addToWishListToolClient = addToWishListToolDef.client((args) => {
-  const wishList = JSON.parse(localStorage.getItem('wishList') || '[]')
-  wishList.push(args.guitarId)
-  localStorage.setItem('wishList', JSON.stringify(wishList))
+  const wishList = JSON.parse(localStorage.getItem("wishList") || "[]");
+  wishList.push(args.guitarId);
+  localStorage.setItem("wishList", JSON.stringify(wishList));
   return {
     success: true,
     guitarId: args.guitarId,
     totalItems: wishList.length,
-  }
-})
+  };
+});
 
 const addToCartToolClient = addToCartToolDef.client((args) => ({
   success: true,
-  cartId: 'CART_CLIENT_' + Date.now(),
+  cartId: "CART_CLIENT_" + Date.now(),
   guitarId: args.guitarId,
   quantity: args.quantity,
   totalItems: args.quantity,
-}))
+}));
 
 const recommendGuitarToolClient = recommendGuitarToolDef.client(({ id }) => ({
   id: +id,
-}))
+}));
 
 const tools = clientTools(
   getPersonalGuitarPreferenceToolClient,
   addToWishListToolClient,
   addToCartToolClient,
   recommendGuitarToolClient,
-)
+);
 
 function ChatInputArea({ children }: { children: React.ReactNode }) {
   return (
     <div className="border-t border-orange-500/10 bg-gray-900/80 backdrop-blur-sm">
       <div className="w-full px-4 py-3">{children}</div>
     </div>
-  )
+  );
 }
 
 function Messages({
   messages,
   addToolApprovalResponse,
 }: {
-  messages: Array<UIMessage>
+  messages: Array<UIMessage>;
   addToolApprovalResponse: (response: {
-    id: string
-    approved: boolean
-  }) => Promise<void>
+    id: string;
+    approved: boolean;
+  }) => Promise<void>;
 }) {
-  const messagesContainerRef = useRef<HTMLDivElement>(null)
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (messagesContainerRef.current) {
       messagesContainerRef.current.scrollTop =
-        messagesContainerRef.current.scrollHeight
+        messagesContainerRef.current.scrollHeight;
     }
-  }, [messages])
+  }, [messages]);
 
   if (!messages.length) {
     return (
@@ -149,7 +149,7 @@ function Messages({
           </div>
         </div>
       </div>
-    )
+    );
   }
 
   return (
@@ -162,13 +162,13 @@ function Messages({
           <div
             key={message.id}
             className={`p-4 rounded-lg mb-2 ${
-              message.role === 'assistant'
-                ? 'bg-linear-to-r from-orange-500/5 to-red-600/5'
-                : 'bg-transparent'
+              message.role === "assistant"
+                ? "bg-linear-to-r from-orange-500/5 to-red-600/5"
+                : "bg-transparent"
             }`}
           >
             <div className="flex items-start gap-4">
-              {message.role === 'assistant' ? (
+              {message.role === "assistant" ? (
                 <div className="w-8 h-8 rounded-lg bg-linear-to-r from-orange-500 to-red-600 flex items-center justify-center text-sm font-medium text-white shrink-0">
                   AI
                 </div>
@@ -180,11 +180,11 @@ function Messages({
               <div className="flex-1 min-w-0">
                 {/* Render parts in order */}
                 {message.parts.map((part, index) => {
-                  if (part.type === 'thinking') {
+                  if (part.type === "thinking") {
                     // Check if thinking is complete (if there's a text part after)
                     const isComplete = message.parts
                       .slice(index + 1)
-                      .some((p) => p.type === 'text')
+                      .some((p) => p.type === "text");
                     return (
                       <div key={`thinking-${index}`} className="mt-2 mb-2">
                         <ThinkingPart
@@ -193,10 +193,10 @@ function Messages({
                           className="p-4 bg-gray-800/50 border border-gray-700/50 rounded-lg"
                         />
                       </div>
-                    )
+                    );
                   }
 
-                  if (part.type === 'text' && part.content) {
+                  if (part.type === "text" && part.content) {
                     return (
                       <div
                         key={`text-${index}`}
@@ -213,15 +213,15 @@ function Messages({
                           {part.content}
                         </ReactMarkdown>
                       </div>
-                    )
+                    );
                   }
 
                   // Render image parts
-                  if (part.type === 'image') {
+                  if (part.type === "image") {
                     const imageUrl =
-                      part.source.type === 'url'
+                      part.source.type === "url"
                         ? part.source.value
-                        : `data:image/png;base64,${part.source.value}`
+                        : `data:image/png;base64,${part.source.value}`;
                     return (
                       <div key={`image-${index}`} className="mt-2 mb-2">
                         <img
@@ -230,13 +230,13 @@ function Messages({
                           className="max-w-md rounded-lg border border-gray-700"
                         />
                       </div>
-                    )
+                    );
                   }
 
                   // Approval UI
                   if (
-                    part.type === 'tool-call' &&
-                    part.state === 'approval-requested' &&
+                    part.type === "tool-call" &&
+                    part.state === "approval-requested" &&
                     part.approval
                   ) {
                     return (
@@ -281,40 +281,40 @@ function Messages({
                           </button>
                         </div>
                       </div>
-                    )
+                    );
                   }
 
                   // Guitar recommendation card
                   if (
-                    part.type === 'tool-call' &&
-                    part.name === 'recommendGuitar' &&
+                    part.type === "tool-call" &&
+                    part.name === "recommendGuitar" &&
                     part.output
                   ) {
                     return (
                       <div key={part.id} className="mt-2">
                         <GuitarRecommendation id={part.output?.id} />
                       </div>
-                    )
+                    );
                   }
 
-                  return null
+                  return null;
                 })}
               </div>
             </div>
           </div>
-        )
+        );
       })}
     </div>
-  )
+  );
 }
 
 function ChatPage() {
   const [selectedModel, setSelectedModel] =
-    useState<ModelOption>(DEFAULT_MODEL_OPTION)
+    useState<ModelOption>(DEFAULT_MODEL_OPTION);
   const [attachedImages, setAttachedImages] = useState<
     Array<{ id: string; base64: string; mimeType: string; preview: string }>
-  >([])
-  const fileInputRef = useRef<HTMLInputElement>(null)
+  >([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const body = useMemo(
     () => ({
@@ -322,125 +322,127 @@ function ChatPage() {
       model: selectedModel.model,
     }),
     [selectedModel.provider, selectedModel.model],
-  )
+  );
 
   const {
     messages,
     sendMessage,
     isLoading,
+    isSubscribed,
+    status,
     error,
     addToolApprovalResponse,
     stop,
   } = useChat({
-    connection: fetchServerSentEvents('/api/tanchat'),
+    connection: fetchServerSentEvents("/api/tanchat"),
     tools,
     body,
     onCustomEvent: (eventType, data, context) => {
       console.log(
         `[CustomEvent] ${eventType}`,
         data,
-        context.toolCallId ? `(tool call: ${context.toolCallId})` : '',
-      )
+        context.toolCallId ? `(tool call: ${context.toolCallId})` : "",
+      );
     },
-  })
-  const [input, setInput] = useState('')
+  });
+  const [input, setInput] = useState("");
 
   /**
    * Handle file selection for image attachment
    */
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files
-    if (!files || files.length === 0) return
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
 
     const newImages: Array<{
-      id: string
-      base64: string
-      mimeType: string
-      preview: string
-    }> = []
+      id: string;
+      base64: string;
+      mimeType: string;
+      preview: string;
+    }> = [];
 
     for (const file of Array.from(files)) {
-      if (!file.type.startsWith('image/')) continue
+      if (!file.type.startsWith("image/")) continue;
 
       const base64 = await new Promise<string>((resolve) => {
-        const reader = new FileReader()
+        const reader = new FileReader();
         reader.onload = () => {
-          const result = reader.result as string
+          const result = reader.result as string;
           // Remove data URL prefix (e.g., "data:image/png;base64,")
-          resolve(result.split(',')[1])
-        }
-        reader.readAsDataURL(file)
-      })
+          resolve(result.split(",")[1]);
+        };
+        reader.readAsDataURL(file);
+      });
 
-      const preview = URL.createObjectURL(file)
+      const preview = URL.createObjectURL(file);
       newImages.push({
         id: generateMessageId(),
         base64,
         mimeType: file.type, // Capture the actual mime type
         preview,
-      })
+      });
     }
 
-    setAttachedImages((prev) => [...prev, ...newImages])
+    setAttachedImages((prev) => [...prev, ...newImages]);
 
     // Reset the file input
     if (fileInputRef.current) {
-      fileInputRef.current.value = ''
+      fileInputRef.current.value = "";
     }
-  }
+  };
 
   /**
    * Remove an attached image
    */
   const removeImage = (id: string) => {
     setAttachedImages((prev) => {
-      const image = prev.find((img) => img.id === id)
+      const image = prev.find((img) => img.id === id);
       if (image) {
-        URL.revokeObjectURL(image.preview)
+        URL.revokeObjectURL(image.preview);
       }
-      return prev.filter((img) => img.id !== id)
-    })
-  }
+      return prev.filter((img) => img.id !== id);
+    });
+  };
 
   /**
    * Send message with optional image attachments
    */
   const handleSendMessage = () => {
-    if (!input.trim() && attachedImages.length === 0) return
+    if (!input.trim() && attachedImages.length === 0) return;
 
     if (attachedImages.length > 0) {
       // Build multimodal content array
-      const contentParts: Array<ContentPart> = []
+      const contentParts: Array<ContentPart> = [];
 
       // Add text if present
       if (input.trim()) {
-        contentParts.push({ type: 'text', content: input.trim() })
+        contentParts.push({ type: "text", content: input.trim() });
       }
 
       // Add images with mime type metadata
       for (const img of attachedImages) {
         contentParts.push({
-          type: 'image',
-          source: { type: 'data', value: img.base64, mimeType: img.mimeType },
-        })
+          type: "image",
+          source: { type: "data", value: img.base64, mimeType: img.mimeType },
+        });
       }
 
       // Send with custom message ID
       sendMessage({
         content: contentParts,
         id: generateMessageId(),
-      })
+      });
 
       // Clean up image previews
-      attachedImages.forEach((img) => URL.revokeObjectURL(img.preview))
-      setAttachedImages([])
+      attachedImages.forEach((img) => URL.revokeObjectURL(img.preview));
+      setAttachedImages([]);
     } else {
       // Simple text message
-      sendMessage(input.trim())
+      sendMessage(input.trim());
     }
 
-    setInput('')
-  }
+    setInput("");
+  };
 
   return (
     <div className="flex h-[calc(100vh-72px)] bg-gray-900">
@@ -460,8 +462,8 @@ function ChatPage() {
                     opt.model === selectedModel.model,
                 )}
                 onChange={(e) => {
-                  const option = MODEL_OPTIONS[parseInt(e.target.value)]
-                  setSelectedModel(option)
+                  const option = MODEL_OPTIONS[parseInt(e.target.value)];
+                  setSelectedModel(option);
                 }}
                 disabled={isLoading}
                 className="w-full rounded-lg border border-orange-500/20 bg-gray-900 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-orange-500/50 disabled:opacity-50"
@@ -496,6 +498,15 @@ function ChatPage() {
 
         <ChatInputArea>
           <div className="space-y-3">
+            <div className="text-white">
+              <div>
+                status = {status}
+                <br />
+                isLoading = {String(isLoading)}
+                <br />
+                isSubscribed = {String(isSubscribed)}
+              </div>
+            </div>
             {isLoading && (
               <div className="flex items-center justify-center">
                 <button
@@ -556,27 +567,27 @@ function ChatPage() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={
                     attachedImages.length > 0
-                      ? 'Add a message about your image(s)...'
+                      ? "Add a message about your image(s)..."
                       : "Type something clever (or don't, we won't judge)..."
                   }
                   className="w-full rounded-lg border border-orange-500/20 bg-gray-800/50 pl-4 pr-12 py-3 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-transparent resize-none overflow-hidden shadow-lg"
                   rows={1}
-                  style={{ minHeight: '44px', maxHeight: '200px' }}
+                  style={{ minHeight: "44px", maxHeight: "200px" }}
                   disabled={isLoading}
                   onInput={(e) => {
-                    const target = e.target as HTMLTextAreaElement
-                    target.style.height = 'auto'
+                    const target = e.target as HTMLTextAreaElement;
+                    target.style.height = "auto";
                     target.style.height =
-                      Math.min(target.scrollHeight, 200) + 'px'
+                      Math.min(target.scrollHeight, 200) + "px";
                   }}
                   onKeyDown={(e) => {
                     if (
-                      e.key === 'Enter' &&
+                      e.key === "Enter" &&
                       !e.shiftKey &&
                       (input.trim() || attachedImages.length > 0)
                     ) {
-                      e.preventDefault()
-                      handleSendMessage()
+                      e.preventDefault();
+                      handleSendMessage();
                     }
                   }}
                 />
@@ -595,9 +606,9 @@ function ChatPage() {
         </ChatInputArea>
       </div>
     </div>
-  )
+  );
 }
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute("/")({
   component: ChatPage,
-})
+});

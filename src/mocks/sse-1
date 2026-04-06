@@ -1,0 +1,68 @@
+data: {"type":"RUN_STARTED","threadId":"run-1775463753320-a9e59c6","runId":"run-1775463753320-a9e59c6"}
+
+data: {"type":"REASONING_START","messageId":"63570b2c-edd5-484d-b1b6-f7132f442868"}
+
+data: {"type":"REASONING_MESSAGE_START","messageId":"63570b2c-edd5-484d-b1b6-f7132f442868","role":"reasoning"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"63570b2c-edd5-484d-b1b6-f7132f442868","delta":"Resolving context and conversation history…"}
+
+data: {"type":"REASONING_MESSAGE_END","messageId":"63570b2c-edd5-484d-b1b6-f7132f442868"}
+
+data: {"type":"REASONING_END","messageId":"63570b2c-edd5-484d-b1b6-f7132f442868"}
+
+data: {"type":"REASONING_START","messageId":"43048944-8a29-4ab4-8947-4337492e732f"}
+
+data: {"type":"REASONING_MESSAGE_START","messageId":"43048944-8a29-4ab4-8947-4337492e732f","role":"reasoning"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"43048944-8a29-4ab4-8947-4337492e732f","delta":"Checking if clarification is needed…"}
+
+data: {"type":"REASONING_MESSAGE_END","messageId":"43048944-8a29-4ab4-8947-4337492e732f"}
+
+data: {"type":"REASONING_END","messageId":"43048944-8a29-4ab4-8947-4337492e732f"}
+
+data: {"type":"REASONING_START","messageId":"737fcf1d-bef5-4faa-af85-e5a37d4f4b82"}
+
+data: {"type":"REASONING_MESSAGE_START","messageId":"737fcf1d-bef5-4faa-af85-e5a37d4f4b82","role":"reasoning"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"737fcf1d-bef5-4faa-af85-e5a37d4f4b82","delta":"Planning your request…"}
+
+data: {"type":"REASONING_MESSAGE_END","messageId":"737fcf1d-bef5-4faa-af85-e5a37d4f4b82"}
+
+data: {"type":"REASONING_END","messageId":"737fcf1d-bef5-4faa-af85-e5a37d4f4b82"}
+
+data: {"type":"CUSTOM","name":"plan_ready","value":{"type":"plan_ready","job_id":"3f1116a6-d487-4e9a-b0df-272d38dd0644","requires_approval":false,"plan":{"summary":["Generate a single image of a dog using the test/generate/image operation.","The image will be produced at default resolution (1K) and aspect ratio (1:1)."],"steps":[{"step_index":1,"operation_id":"test/generate/image","label":"Generate dog image","is_visible":true,"creates_creation":true,"execution_mode":"sequential","fan_out":false,"input_mapping":[],"expected_creations":[{"index":0,"type":"image","label":"Dog","placeholder_hint":null,"count_unknown":false}],"params":{"prompt":"bla"}}],"requires_approval":false}}}
+
+data: {"type":"REASONING_START","messageId":"bdf5990b-6657-4152-8558-4bab9e7be8f6"}
+
+data: {"type":"REASONING_MESSAGE_START","messageId":"bdf5990b-6657-4152-8558-4bab9e7be8f6","role":"reasoning"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","messageId":"bdf5990b-6657-4152-8558-4bab9e7be8f6","delta":"Executing step 1 of 1: Generate dog image"}
+
+data: {"type":"REASONING_MESSAGE_END","messageId":"bdf5990b-6657-4152-8558-4bab9e7be8f6"}
+
+data: {"type":"REASONING_END","messageId":"bdf5990b-6657-4152-8558-4bab9e7be8f6"}
+
+data: {"type":"TEXT_MESSAGE_START","messageId":"msg-1775463766311-30c496c","role":"assistant"}
+
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg-1775463766311-30c496c","delta":"Generate dog image"}
+
+data: {"type":"TEXT_MESSAGE_END","messageId":"msg-1775463766311-30c496c"}
+
+data: {"type":"CUSTOM","name":"step_started","value":{"type":"step_started","step_index":1,"operation":"test/generate/image","label":"Generate dog image"}}
+
+data: {"type":"CUSTOM","name":"step_complete","value":{"type":"step_complete","step_id":"3e959746-3fc8-491e-beed-42b3178573c3","step_index":1,"creation":{"id":"b9eea345-fbe1-4e0d-a682-3092b559307f","created_at":"2026-04-06T08:23:43.290372Z","updated_at":"2026-04-06T08:23:43.290374Z","job_id":"3f1116a6-d487-4e9a-b0df-272d38dd0644","type":"image","s3_url":"https://placeholder.com/10x10","ratio":null,"source_s3_url":null,"prompt":"bla","model_version":null,"metadata":{},"creation_group_id":null},"placeholder_index":0}}
+
+data: {"type":"CUSTOM","name":"step_complete","value":{"type":"step_complete","step_id":"b557ebb5-5b02-41db-9568-995213b58117","step_index":1,"creation":{"id":"5b133999-9e41-4623-96a2-b72538dc0e6b","created_at":"2026-04-06T08:23:43.338074Z","updated_at":"2026-04-06T08:23:43.338076Z","job_id":"3f1116a6-d487-4e9a-b0df-272d38dd0644","type":"image","s3_url":"https://placeholder.com/10x10","ratio":null,"source_s3_url":null,"prompt":"bla","model_version":null,"metadata":{},"creation_group_id":null},"placeholder_index":1}}
+
+data: {"type": "TOOL_CALL_START", "toolCallId": "tc-1775463823419-48ee14a", "toolName": "job_completed_with_creation_group_id"}
+
+data: {"type": "TOOL_CALL_ARGS", "toolCallId": "tc-1775463823419-48ee14a", "delta": "{\"type\": \"job_complete\", \"job_id\": \"3f1116a6-d487-4e9a-b0df-272d38dd0644\", \"creation_group_id\": \"30cc210b-0d14-4d55-8b22-b2f25f232db8\"}"}
+
+data: {"type": "TOOL_CALL_END", "toolCallId": "tc-1775463823419-48ee14a", "toolName": "job_completed_with_creation_group_id", "input": {"type": "job_complete", "job_id": "3f1116a6-d487-4e9a-b0df-272d38dd0644", "creation_group_id": "30cc210b-0d14-4d55-8b22-b2f25f232db8"}}
+
+data: {"type": "MESSAGES_SNAPSHOT", "messages": [{"role": "user", "parts": [{"type": "text", "content": "Generate image of a dog"}], "id": "msg-1775463752832-6xb4rm", "createdAt": "2026-04-06T08:22:32.832Z"}, {"id": "msg-1775463766312-f490f04", "role": "assistant", "parts": [{"type": "text", "content": "Generate dog image"}]}, {"id": "msg-1775463823419-2b6bd96", "role": "assistant", "parts": [{"type": "tool-call", "id": "tc-1775463823419-48ee14a", "name": "job_completed_with_creation_group_id", "input": {"type": "job_complete", "job_id": "3f1116a6-d487-4e9a-b0df-272d38dd0644", "creation_group_id": "30cc210b-0d14-4d55-8b22-b2f25f232db8"}, "arguments": "{\"type\": \"job_complete\", \"job_id\": \"3f1116a6-d487-4e9a-b0df-272d38dd0644\", \"creation_group_id\": \"30cc210b-0d14-4d55-8b22-b2f25f232db8\"}", "state": "input-complete"}]}]}
+
+data: {"type": "RUN_FINISHED", "finishReason": "stop"}
+
+data: [DONE]
+
