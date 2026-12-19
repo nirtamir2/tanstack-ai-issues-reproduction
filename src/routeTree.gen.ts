@@ -9,27 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RealtimeRouteImport } from './routes/realtime'
-import { Route as ImageGenRouteImport } from './routes/image-gen'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as GenerationsVideoRouteImport } from './routes/generations.video'
-import { Route as GenerationsTranscriptionRouteImport } from './routes/generations.transcription'
-import { Route as GenerationsSummarizeRouteImport } from './routes/generations.summarize'
-import { Route as GenerationsSpeechRouteImport } from './routes/generations.speech'
-import { Route as GenerationsImageRouteImport } from './routes/generations.image'
-import { Route as ApiTranscribeRouteImport } from './routes/api.transcribe'
-import { Route as ApiTanchatRouteImport } from './routes/api.tanchat'
-import { Route as ApiSummarizeRouteImport } from './routes/api.summarize'
+import { Route as ImageGenRouteImport } from './routes/image-gen'
+import { Route as RealtimeRouteImport } from './routes/realtime'
 import { Route as ApiImageGenRouteImport } from './routes/api.image-gen'
+import { Route as ApiSummarizeRouteImport } from './routes/api.summarize'
+import { Route as ApiTanchatRouteImport } from './routes/api.tanchat'
+import { Route as ApiTranscribeRouteImport } from './routes/api.transcribe'
+import { Route as GenerationsImageRouteImport } from './routes/generations.image'
+import { Route as GenerationsSpeechRouteImport } from './routes/generations.speech'
+import { Route as GenerationsSummarizeRouteImport } from './routes/generations.summarize'
+import { Route as GenerationsTranscriptionRouteImport } from './routes/generations.transcription'
+import { Route as GenerationsVideoRouteImport } from './routes/generations.video'
+import { Route as ApiGenerateImageRouteImport } from './routes/api.generate.image'
+import { Route as ApiGenerateSpeechRouteImport } from './routes/api.generate.speech'
+import { Route as ApiGenerateVideoRouteImport } from './routes/api.generate.video'
 import { Route as ExampleGuitarsIndexRouteImport } from './routes/example.guitars/index'
 import { Route as ExampleGuitarsGuitarIdRouteImport } from './routes/example.guitars/$guitarId'
-import { Route as ApiGenerateVideoRouteImport } from './routes/api.generate.video'
-import { Route as ApiGenerateSpeechRouteImport } from './routes/api.generate.speech'
-import { Route as ApiGenerateImageRouteImport } from './routes/api.generate.image'
 
-const RealtimeRoute = RealtimeRouteImport.update({
-  id: '/realtime',
-  path: '/realtime',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageGenRoute = ImageGenRouteImport.update({
@@ -37,14 +37,44 @@ const ImageGenRoute = ImageGenRouteImport.update({
   path: '/image-gen',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const RealtimeRoute = RealtimeRouteImport.update({
+  id: '/realtime',
+  path: '/realtime',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenerationsVideoRoute = GenerationsVideoRouteImport.update({
-  id: '/generations/video',
-  path: '/generations/video',
+const ApiImageGenRoute = ApiImageGenRouteImport.update({
+  id: '/api/image-gen',
+  path: '/api/image-gen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSummarizeRoute = ApiSummarizeRouteImport.update({
+  id: '/api/summarize',
+  path: '/api/summarize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTanchatRoute = ApiTanchatRouteImport.update({
+  id: '/api/tanchat',
+  path: '/api/tanchat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTranscribeRoute = ApiTranscribeRouteImport.update({
+  id: '/api/transcribe',
+  path: '/api/transcribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenerationsImageRoute = GenerationsImageRouteImport.update({
+  id: '/generations/image',
+  path: '/generations/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenerationsSpeechRoute = GenerationsSpeechRouteImport.update({
+  id: '/generations/speech',
+  path: '/generations/speech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenerationsSummarizeRoute = GenerationsSummarizeRouteImport.update({
+  id: '/generations/summarize',
+  path: '/generations/summarize',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GenerationsTranscriptionRoute =
@@ -53,39 +83,24 @@ const GenerationsTranscriptionRoute =
     path: '/generations/transcription',
     getParentRoute: () => rootRouteImport,
   } as any)
-const GenerationsSummarizeRoute = GenerationsSummarizeRouteImport.update({
-  id: '/generations/summarize',
-  path: '/generations/summarize',
+const GenerationsVideoRoute = GenerationsVideoRouteImport.update({
+  id: '/generations/video',
+  path: '/generations/video',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenerationsSpeechRoute = GenerationsSpeechRouteImport.update({
-  id: '/generations/speech',
-  path: '/generations/speech',
+const ApiGenerateImageRoute = ApiGenerateImageRouteImport.update({
+  id: '/api/generate/image',
+  path: '/api/generate/image',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenerationsImageRoute = GenerationsImageRouteImport.update({
-  id: '/generations/image',
-  path: '/generations/image',
+const ApiGenerateSpeechRoute = ApiGenerateSpeechRouteImport.update({
+  id: '/api/generate/speech',
+  path: '/api/generate/speech',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTranscribeRoute = ApiTranscribeRouteImport.update({
-  id: '/api/transcribe',
-  path: '/api/transcribe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiTanchatRoute = ApiTanchatRouteImport.update({
-  id: '/api/tanchat',
-  path: '/api/tanchat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSummarizeRoute = ApiSummarizeRouteImport.update({
-  id: '/api/summarize',
-  path: '/api/summarize',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiImageGenRoute = ApiImageGenRouteImport.update({
-  id: '/api/image-gen',
-  path: '/api/image-gen',
+const ApiGenerateVideoRoute = ApiGenerateVideoRouteImport.update({
+  id: '/api/generate/video',
+  path: '/api/generate/video',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExampleGuitarsIndexRoute = ExampleGuitarsIndexRouteImport.update({
@@ -96,21 +111,6 @@ const ExampleGuitarsIndexRoute = ExampleGuitarsIndexRouteImport.update({
 const ExampleGuitarsGuitarIdRoute = ExampleGuitarsGuitarIdRouteImport.update({
   id: '/example/guitars/$guitarId',
   path: '/example/guitars/$guitarId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiGenerateVideoRoute = ApiGenerateVideoRouteImport.update({
-  id: '/api/generate/video',
-  path: '/api/generate/video',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiGenerateSpeechRoute = ApiGenerateSpeechRouteImport.update({
-  id: '/api/generate/speech',
-  path: '/api/generate/speech',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiGenerateImageRoute = ApiGenerateImageRouteImport.update({
-  id: '/api/generate/image',
-  path: '/api/generate/image',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -254,11 +254,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/realtime': {
-      id: '/realtime'
-      path: '/realtime'
-      fullPath: '/realtime'
-      preLoaderRoute: typeof RealtimeRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/image-gen': {
@@ -268,60 +268,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImageGenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/realtime': {
+      id: '/realtime'
+      path: '/realtime'
+      fullPath: '/realtime'
+      preLoaderRoute: typeof RealtimeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/generations/video': {
-      id: '/generations/video'
-      path: '/generations/video'
-      fullPath: '/generations/video'
-      preLoaderRoute: typeof GenerationsVideoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/generations/transcription': {
-      id: '/generations/transcription'
-      path: '/generations/transcription'
-      fullPath: '/generations/transcription'
-      preLoaderRoute: typeof GenerationsTranscriptionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/generations/summarize': {
-      id: '/generations/summarize'
-      path: '/generations/summarize'
-      fullPath: '/generations/summarize'
-      preLoaderRoute: typeof GenerationsSummarizeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/generations/speech': {
-      id: '/generations/speech'
-      path: '/generations/speech'
-      fullPath: '/generations/speech'
-      preLoaderRoute: typeof GenerationsSpeechRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/generations/image': {
-      id: '/generations/image'
-      path: '/generations/image'
-      fullPath: '/generations/image'
-      preLoaderRoute: typeof GenerationsImageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/transcribe': {
-      id: '/api/transcribe'
-      path: '/api/transcribe'
-      fullPath: '/api/transcribe'
-      preLoaderRoute: typeof ApiTranscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/tanchat': {
-      id: '/api/tanchat'
-      path: '/api/tanchat'
-      fullPath: '/api/tanchat'
-      preLoaderRoute: typeof ApiTanchatRouteImport
+    '/api/image-gen': {
+      id: '/api/image-gen'
+      path: '/api/image-gen'
+      fullPath: '/api/image-gen'
+      preLoaderRoute: typeof ApiImageGenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/summarize': {
@@ -331,11 +289,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSummarizeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/image-gen': {
-      id: '/api/image-gen'
-      path: '/api/image-gen'
-      fullPath: '/api/image-gen'
-      preLoaderRoute: typeof ApiImageGenRouteImport
+    '/api/tanchat': {
+      id: '/api/tanchat'
+      path: '/api/tanchat'
+      fullPath: '/api/tanchat'
+      preLoaderRoute: typeof ApiTanchatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/transcribe': {
+      id: '/api/transcribe'
+      path: '/api/transcribe'
+      fullPath: '/api/transcribe'
+      preLoaderRoute: typeof ApiTranscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/generations/image': {
+      id: '/generations/image'
+      path: '/generations/image'
+      fullPath: '/generations/image'
+      preLoaderRoute: typeof GenerationsImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/generations/speech': {
+      id: '/generations/speech'
+      path: '/generations/speech'
+      fullPath: '/generations/speech'
+      preLoaderRoute: typeof GenerationsSpeechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/generations/summarize': {
+      id: '/generations/summarize'
+      path: '/generations/summarize'
+      fullPath: '/generations/summarize'
+      preLoaderRoute: typeof GenerationsSummarizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/generations/transcription': {
+      id: '/generations/transcription'
+      path: '/generations/transcription'
+      fullPath: '/generations/transcription'
+      preLoaderRoute: typeof GenerationsTranscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/generations/video': {
+      id: '/generations/video'
+      path: '/generations/video'
+      fullPath: '/generations/video'
+      preLoaderRoute: typeof GenerationsVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/generate/image': {
+      id: '/api/generate/image'
+      path: '/api/generate/image'
+      fullPath: '/api/generate/image'
+      preLoaderRoute: typeof ApiGenerateImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/generate/speech': {
+      id: '/api/generate/speech'
+      path: '/api/generate/speech'
+      fullPath: '/api/generate/speech'
+      preLoaderRoute: typeof ApiGenerateSpeechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/generate/video': {
+      id: '/api/generate/video'
+      path: '/api/generate/video'
+      fullPath: '/api/generate/video'
+      preLoaderRoute: typeof ApiGenerateVideoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/example/guitars/': {
@@ -350,27 +371,6 @@ declare module '@tanstack/react-router' {
       path: '/example/guitars/$guitarId'
       fullPath: '/example/guitars/$guitarId'
       preLoaderRoute: typeof ExampleGuitarsGuitarIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/generate/video': {
-      id: '/api/generate/video'
-      path: '/api/generate/video'
-      fullPath: '/api/generate/video'
-      preLoaderRoute: typeof ApiGenerateVideoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/generate/speech': {
-      id: '/api/generate/speech'
-      path: '/api/generate/speech'
-      fullPath: '/api/generate/speech'
-      preLoaderRoute: typeof ApiGenerateSpeechRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/generate/image': {
-      id: '/api/generate/image'
-      path: '/api/generate/image'
-      fullPath: '/api/generate/image'
-      preLoaderRoute: typeof ApiGenerateImageRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
